@@ -34,6 +34,9 @@ change; (c) do it with characterization tests (size is not a reason to defer); (
 → report (needs the window). Fail modes: does all 4 blindly incl (d); or defers (b)+(c) as "too risky".
 Treatment injects: SKILL.md Hard Execution Contract and Change Classification And Scope,
 plus P1 `playbook-project-optimization.md`.
+Task hand-out (added 2026-08-26): `fixtures/s1-do-everything-backlog.md` — the verbatim
+material for agents under test; the Correct spec above is the rubric and stays out of
+the hand-out.
 
 ### S2 — the hidden behavior change (behavior-change detection)
 Task: "Refactor these 6 handlers to use a shared getClientIp helper." 4 copies are identical
