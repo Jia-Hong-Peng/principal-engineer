@@ -20,7 +20,7 @@
 - Anti-Patterns
 
 ## Core
-- The current playbook owns the active subtask's baseline, execution order, scope, and verification; it completes the request only when primary and otherwise returns upward. Use this reference only for the active construction or code-quality decision, then return to the playbook.
+- Subordinate reference: mechanics for the active construction or code-quality decision only — the calling playbook owns order, completion, and evidence.
 - Lower complexity before adding machinery; do not abstract until there is real variation or stable repetition.
 - Treat reduced cognitive load as a construction outcome (fewer hidden facts, fewer jumps, fewer caller obligations, clearer ownership), and keep one authoritative representation for each system fact — derive, generate, validate, or trace duplicates instead of letting them drift.
 - Define clean code by evidence: a reader can reconstruct behavior and cost, a change stays within the owning concept, and verification can distinguish a correct implementation from plausible wrong ones.
@@ -75,13 +75,8 @@
 - A short function is not automatically cohesive; split by intent, lifecycle, or effect boundary, not a line count.
 
 ## Naming
-- Use precise, searchable, domain-aligned names.
-- Use one word for one concept; do not use one word for different concepts.
-- Avoid vague names: data, info, temp, obj, helper, manager, processor unless they are truly domain terms.
-- Avoid unnecessary abbreviations.
-- Boolean names should answer a true/false question.
+- Name each identifier for the specific domain fact it holds or the effect it performs; a name is done when a reader can predict the value or behavior from the name alone.
 - Scope controls length: broader scope needs clearer names.
-- Naming failure usually signals design failure.
 
 ## State And Data
 - Prefer immutable values and explicit state transitions.
@@ -183,6 +178,7 @@ Treat AI-generated code as an untrusted high-throughput proposal. Require it to:
 - Avoid invented APIs, versions, packages, requirements, and callers.
 - Inspect the final diff for placeholders, fake success, unsupported branches, broad suppressions, test-only production hooks, secrets, and accidental generated-file edits.
 - Search for sibling consumers and update all authoritative copies.
+- Falsify likely mistakes with repository-native evidence rather than accept a change because it is plausible.
 
 For machine translation or code generation, verify semantics across language/runtime boundaries: numeric width/sign/overflow, null/default, equality/hash/order, string/byte encoding, exceptions/results, async/cancellation, ownership/disposal, FFI layout, and platform-dependent behavior.
 
@@ -196,27 +192,16 @@ Use `engineering-evidence-and-delivery.md` for deterministic generator, build, a
 
 ## Anti-Patterns
 - Clever code that saves characters but increases reasoning cost.
-- Deep nesting with hidden exceptional paths.
-- Global mutable state and ambient context.
 - Public setters on domain state.
 - Service locator and hidden dependencies.
-- Dead code and permanent compatibility layers.
 - Comments that compensate for bad naming.
 - Tests that only cover happy path.
 - Feature flags without owner, default, expiry, or cleanup.
 - One large PR mixing feature, refactor, formatting, and dependency churn.
-- Shallow wrappers, helpers, or services that only forward calls.
-- Principle-driven churn: adding interfaces, factories, value objects, patterns, or inheritance because they sound "SOLID" without reducing current risk or caller complexity.
-- Fat ports that combine read, write, admin, batch, streaming, and optional behavior until every implementation lies about what it supports.
 - Mocking around untestable structure without reducing the dependency knot.
 - Temporary seams, probes, subclass tricks, and compatibility layers with no cleanup obligation.
 - Prototype, generated, or scaffolded code silently becoming production truth without being inspected and hardened.
 - Tests that pass only because order, clock, external service, locale, or randomized data happened to cooperate.
 - Success logs, events, cache invalidations, or related-record updates that fire only on the happy path when failure or edge paths require them too.
 - Partial implementations where missing edge cases, negative tests, or straightforward consumers are left for later without a real scope boundary.
-- Getter/query names that conceal remote I/O, mutation, retries, blocking, or unbounded work.
-- Assertions used as validation for untrusted input or normal failure.
-- `null`, empty, zero, default, and catch-all errors used to erase distinct domain or failure meaning.
-- Async work with no owner, bounded queue, cancellation, failure sink, or shutdown path.
 - Generated output that is manually patched, nondeterministic, stale, or tested only by a generator-derived oracle.
-- AI changes accepted because they are plausible rather than because repository-native evidence falsified likely mistakes.

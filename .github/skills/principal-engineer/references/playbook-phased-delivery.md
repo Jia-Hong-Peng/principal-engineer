@@ -58,6 +58,5 @@ primary must run P6 again before those changes are READY.
 
 ## Return Contract
 
-Return only to P5: `PROVED`, `CHANGED`, or `BLOCKED` plus target/authorization, commands,
-results, failed gates if any, rollback, and stop condition. This subordinate playbook never
-enters P6 or completes the outer request.
+In subordinate mode, return `PROVED`, `CHANGED`, or `BLOCKED` with target/authorization,
+commands, results, failed gates if any, rollback, and stop condition to P5; P5 owns completion.

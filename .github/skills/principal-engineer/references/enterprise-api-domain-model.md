@@ -20,7 +20,7 @@
 - CQRS And Event Sourcing Gates
 - Dependency Injection
 
-The current playbook owns this subtask's tracing, implementation, and verification; it completes the request only when primary and otherwise returns upward. Use this reference only for the active API, domain, persistence, transaction, or integration mechanism, then return to the playbook.
+Subordinate reference: mechanics for the active API, domain, persistence, transaction, or integration decision only — the calling playbook owns order, completion, and evidence.
 
 ## First-Pass Evidence Maps
 Before changing an enterprise flow, build only the maps the decision needs:

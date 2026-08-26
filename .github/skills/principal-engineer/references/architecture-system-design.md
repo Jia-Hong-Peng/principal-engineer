@@ -20,7 +20,7 @@
 - Architecture Modeling
 
 ## Core
-- The current playbook owns this subtask's architecture decision, experiment, implemented slice, and evidence; it completes the request only when primary and otherwise returns upward. Use this reference only for the active system-design mechanism, then return evidence to the current playbook.
+- Subordinate reference: mechanics for the active system-design decision only — the calling playbook owns order, completion, and evidence.
 - Optimize for the top 1-3 quality attributes; more priorities dilute the design.
 - Confirm business goal, change pattern, data ownership, consistency, deployment, operations, and team capability.
 - Prefer decisions that are reversible, observable, governable, and cheap to validate.
@@ -72,8 +72,6 @@ Prioritize scenarios by actual consequence and conflict. If latency, consistency
 - Use comments and ADRs to record interface contracts, invariants, rationale, constraints, and hidden decisions; do not use prose to excuse leaky boundaries.
 
 ## Modularity
-- Put code that changes together close together.
-- Separate code that changes for different reasons.
 - Cut modules by business capability or use case, not by database table alone.
 - Avoid entity-trap architecture where CRUD entity managers masquerade as components.
 - Keep public surface small; every public name becomes a maintenance contract.

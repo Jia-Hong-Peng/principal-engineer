@@ -52,7 +52,7 @@ Authorization envelope:
 7. **Remeasure matched work**
    - Use the same logical offered load, mix, data, version, warm state, and environment where possible.
    - Verify completed work, correctness, errors/rejections, queue age/depth, amplification, resources, and whether the bottleneck moved.
-   - For repository changes, enter `playbook-landing-proof.md` only when this is the primary playbook. When dispatched by another playbook, return `PROVED`, `CHANGED`, or `BLOCKED` plus evidence to that caller.
+   - For repository changes, enter `playbook-landing-proof.md` only when this is the primary playbook. In subordinate mode, return `PROVED`, `CHANGED`, or `BLOCKED` with evidence to the caller; the caller owns completion.
 
 ## Stop Gates
 

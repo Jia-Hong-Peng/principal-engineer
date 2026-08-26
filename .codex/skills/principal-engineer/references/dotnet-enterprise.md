@@ -32,7 +32,6 @@
 ## Layering And Project Structure
 - Split projects only where you need an enforced boundary (dependency direction, internal visibility); folders are cheaper than projects when no rule needs enforcing.
 - Keep the domain project free of framework references (no ASP.NET, no EF attributes) when domain complexity justifies a domain layer at all — see `enterprise-api-domain-model.md` for when it does not.
-- Dependency direction: API/host → application → domain; infrastructure implements interfaces owned by the inner layers.
 
 ## ASP.NET Core API Design
 - Controllers vs minimal APIs is a repo convention decision; follow what exists, do not mix per taste.

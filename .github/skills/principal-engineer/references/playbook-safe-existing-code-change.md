@@ -51,7 +51,7 @@ Rollback and stop condition:
 
 7. **Enter Landing Proof**
    - When this is the primary playbook, run `playbook-landing-proof.md` and stop when the requested outcome is proved.
-   - When invoked by another playbook, return `PROVED`, `CHANGED`, or `BLOCKED` plus evidence to the caller; the caller retains completion control.
+   - In subordinate mode, return `PROVED`, `CHANGED`, or `BLOCKED` with evidence to the caller; the caller owns completion.
 
 ## Hard Stops
 

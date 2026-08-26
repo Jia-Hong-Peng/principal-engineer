@@ -59,11 +59,12 @@ Keep this in working memory unless a durable design artifact is requested.
    - Run focused behavior checks, then integration/contract/static/build checks required by the touched surfaces.
    - For a bug fix, confirm the new check fails on the old source when practical.
    - Verify failure, duplicate, concurrent, timeout/cancel, mixed-version, or cleanup behavior only when triggered by the slice.
-   - Search for the same failure mechanism in sibling paths.
+   - Grep the pattern that produced the failure across sibling paths; the search is done when
+     every match is classified as fixed, unaffected, or a new candidate.
 
 7. **Enter Landing Proof**
    - When this is the primary playbook, run `playbook-landing-proof.md` with the final diff and command evidence.
-   - When invoked by another playbook, return `PROVED`, `CHANGED`, or `BLOCKED` plus artifacts, commands, diff, rollback, and stop condition to that caller instead.
+   - In subordinate mode, return `PROVED`, `CHANGED`, or `BLOCKED` with artifacts, commands, diff, rollback, and stop condition to the caller; the caller owns completion.
    - Stop when acceptance and all triggered gates pass. Do not continue general cleanup.
 
 ## Dispatch Branches

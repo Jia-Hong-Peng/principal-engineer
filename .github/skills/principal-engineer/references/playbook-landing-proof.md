@@ -35,9 +35,11 @@ Touched files, contracts, data, resources, build, and runtime paths:
    - Re-check worktree status and user changes.
    - For deletion, prove direct and dynamic reachability plus compatibility.
 
-5. **Attack the highest-risk path**
+5. **Attack the highest-risk path (DISPROVE pass)**
    - Select only triggered cases: duplicate/concurrent request, invalid/unknown input, timeout/cancel, partial success, mixed version, queue/pool saturation, cleanup failure, restore/reconciliation.
-   - High-risk production/data/security/public-contract claims need objective triggered evidence. A fresh-context/adversarial pass may challenge that evidence and find omitted gates; it never replaces authorization, provider behavior, migration integrity, or running-system proof.
+   - Run the DISPROVE pass: independent refutation-lensed reviewers in fresh context, ideally in parallel — correctness (find the input sequence that yields a wrong result), security-and-failure (find the exploit or partial failure that breaks it), and over-engineering (find the unnecessary complexity) — each defaulting to DISPROVE, pointed first at the changes just made, then at a proportional broader sweep.
+   - Each reviewer returns concrete `file:line` plus trigger→wrong-outcome evidence, or an explicit "checked, clean, here is what I checked". Honesty rail both ways: a reviewer may not manufacture a defect to look useful, and the auditor may not wave away a proved one. A surviving finding makes the result NOT READY. For a change touching production, data, or a security boundary, require two consecutive clean passes (loop-until-dry).
+   - High-risk production/data/security/public-contract claims need objective triggered evidence. The DISPROVE pass challenges that evidence and finds omitted gates; it never replaces authorization, provider behavior, migration integrity, or running-system proof.
 
 6. **Classify the result**
    - **READY**: every triggered gate passed and acceptance is proved for this concrete diff/slice only.

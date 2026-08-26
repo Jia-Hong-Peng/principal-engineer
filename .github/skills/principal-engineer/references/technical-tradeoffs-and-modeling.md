@@ -19,7 +19,7 @@
 ## Purpose
 - Use this reference when two or more technically plausible choices differ in correctness, coupling, compatibility, performance, failure, security, cost, or reversibility.
 - Use modeling only to change a decision. Do not build a detailed simulation to produce impressive numbers when a direct experiment is cheaper or no threshold depends on the output.
-- The current playbook owns this subtask's decision procedure, experiment, implemented slice, and evidence; it completes the request only when primary and otherwise returns upward. This reference supplies comparison, modeling, compatibility, and migration mechanics only.
+- Subordinate reference: mechanics for the active technical-tradeoff and modeling decision only — the calling playbook owns order, completion, and evidence.
 
 ## Decision Comparison Matrix
 

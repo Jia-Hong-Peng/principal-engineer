@@ -14,7 +14,7 @@
 
 ## Purpose
 - Use this reference for a structural change, legacy modernization, broad rename/move/extract, behavior-preserving migration, or a refactor whose safety is not obvious.
-- The current playbook owns this subtask's baseline, execution order, stop conditions, and evidence; it completes the request only when primary and otherwise returns upward. This reference supplies transformation mechanics, semantic hazards, and verification choices only.
+- Subordinate reference: mechanics for the active transformation, semantic-hazard, and verification decision only — the calling playbook owns order, completion, and evidence.
 - Treat a refactor as a controlled movement of responsibilities and dependencies under behavior evidence, not as a cleanup label.
 
 ## Tidy Timing Gate

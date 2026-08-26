@@ -25,8 +25,9 @@ Keep the card in working memory unless the user requested a durable audit artifa
 2. **Trace only enough project shape to choose probes**
    - Use `playbook-project-understanding.md` in subordinate mode: map the relevant entry,
      owner/source of truth, effects, test protection, dependency/runtime boundary, and release path.
-   - Select two evidence probes from actual repository signals: one on the highest-risk or
-     highest-value path, and one on the clearest change-friction, failure, or evidence gap.
+   - Select two evidence probes from actual repository signals: one on the path where failure
+     costs most — rank candidates by data loss > public-contract break > user-visible error —
+     and one on the clearest change-friction, failure, or evidence gap.
    - A probe is a caller/contract trace, focused static search, test/build comparison, history
      check, reproduction, query/trace, or other falsifiable repository-native check.
    - Domain sections in `audit-scan-checklists.md` supply ready-made read-only probe predicates.
@@ -37,13 +38,14 @@ Keep the card in working memory unless the user requested a durable audit artifa
    - Verify duplicate/unused/equivalent premises directly. Reject smells, metric scores, pattern
      preferences, speculative scale, and text matches without a causal mechanism.
    - Classify B/S/M, risk of fixing, rollback, and required landing gates before editing.
-   - Choose the highest-value safe repository-local finding. Do not build a backlog first.
+   - Choose among proved findings by value-to-cost, recording in one line why the winner beat
+     the runner-up; act on it instead of building a backlog.
 
 4. **Execute through one subordinate playbook**
    - P2 for behavior, P3 for structure/legacy, P4 for runtime cause, or P5 for a high-cost
      decision/migration. Pass the proved finding and selected gates, not the whole scan.
    - The subordinate returns `PROVED`, `CHANGED`, or `BLOCKED` with commands, diff, rollback,
-     and stop condition. It never enters P6 or completes P1.
+     and stop condition; completion stays with P1.
    - If no safe local action exists, record the exact disproved leads or unavailable
      decision/access/environment; do not invent a patch to satisfy the loop.
 
@@ -55,7 +57,8 @@ Keep the card in working memory unless the user requested a durable audit artifa
    - Create a git commit only when the user explicitly requested it.
 
 6. **Rescan once, then stop**
-   - Search the touched scope and requested outcome once for the same mechanism.
+   - Sweep the touched scope for the same mechanism: grep the pattern that produced the finding;
+     the sweep is done when every match is classified as fixed, unaffected, or a new candidate.
    - Continue only for another proved finding required by the requested outcome. Otherwise stop
      with changed artifacts, commands, gates, rollback, and the exact stop reason.
    - Produce a ranked backlog only when requested. For an explicitly requested full scan or
@@ -63,23 +66,13 @@ Keep the card in working memory unless the user requested a durable audit artifa
      non-promoted candidates, separated from proved findings.
 
 7. **Adversarially challenge "clean" before declaring done**
-   - Treat "no findings" / "the scope is clean" as a claim to refute, not a resting state. A
-     single-source "looks clean" from the same context that just wrote the change is not
-     sufficient evidence to stop — self-review and single-pass finders systematically miss
-     defects in their own work.
-   - Before the final stop, run independent refutation-lensed reviewers whose default stance is
-     to DISPROVE clean, in fresh context, ideally in parallel: correctness (find the input
-     sequence that yields a wrong result), security-and-failure (find the exploit or partial-
-     failure that breaks it), and over-engineering (find the unnecessary complexity). Point them
-     first at the changes just made, then at a broad sweep.
-   - Each challenger must return concrete `file:line` + trigger→wrong-outcome evidence, or an
-     explicit "checked, clean, here is what I checked". Honesty rail both ways: a challenger may
-     not manufacture a defect to look useful, and the auditor may not wave away a proved one.
-   - Adopt a surviving finding only after re-verifying it centrally (step 5); then loop to the
-     relevant subordinate playbook and P6. Stop only when an adversarial pass surfaces nothing
-     new — for a change touching production, data, or a security boundary, require two
-     consecutive clean adversarial passes (loop-until-dry). Record items deliberately left
-     undone with their reason so a later pass does not re-raise them as new findings.
+   - "No findings" / "the scope is clean" is a claim to refute, not a resting state: an audit
+     that ends with no change never reaches P6, so run the DISPROVE pass
+     (`playbook-landing-proof.md` step 5) here, aimed at the audited scope. Stop only when a
+     pass surfaces nothing new.
+   - Adopt a surviving finding only after re-verifying it centrally (step 5 above); then loop
+     through the relevant subordinate playbook and P6. Record items deliberately left undone
+     with their reason so a later pass does not re-raise them as new findings.
 
 ## Invalid Outcomes
 

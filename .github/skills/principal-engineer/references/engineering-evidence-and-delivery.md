@@ -12,7 +12,7 @@
 
 ## Purpose
 - Use this reference when acceptance, state, interface meaning, parser/native/resource safety, build/generation/artifact behavior, or the path from intent to runtime evidence is the active decision.
-- The current playbook owns this subtask's implementation and verification; it completes the request only when primary and otherwise returns upward. This reference supplies evidence-chain, correctness, build, generation, and artifact mechanics only.
+- Subordinate reference: mechanics for the active evidence-chain, correctness, build, generation, and artifact decision only — the calling playbook owns order, completion, and evidence.
 - Produce executable facts, not a speculative ideal model. Mark every inferred rule or boundary until code, data, tests, runtime evidence, or an explicit contract confirms it.
 
 ## Engineering Evidence Chain

@@ -19,7 +19,7 @@
 - Documentation
 
 ## Core
-- The current playbook owns this subtask's hypothesis order, probes, remediation, safety, and evidence; it completes the request only when primary and otherwise returns upward. Use this reference only for the active runtime or operational mechanism, then return to the playbook.
+- Subordinate reference: mechanics for the active runtime or operational decision only — the calling playbook owns order, completion, and evidence.
 - Production quality is design quality plus operational evidence.
 - Reliability must come from automation, monitoring, versioning, runbooks, rollback, rehearsed recovery, and observable systems.
 - Unversioned, unmonitored, undocumented, unrecoverable systems are high-risk.
@@ -186,14 +186,10 @@ Fix the largest causal segment, then re-account. Confirm work was not merely mov
 - Values crossing language or serialization boundaries need type normalization before hashing, signing, comparing, or using as lookup keys.
 
 ## Observability
-- Metrics show trends and health; logs show event detail; traces show cross-boundary request path.
 - Minimum service dashboard: up/down, request rate, error rate, latency percentiles, saturation.
-- Use RED for request services: rate, errors, duration.
-- Use USE for resources: utilization, saturation, errors.
 - Structured logs should include timestamp, level, service, version, environment, request ID, user or actor when safe, stage, status, and error code.
 - Trace context must cross sync and async boundaries.
 - Alert only when action is required; remove, route, or silence unactionable noise.
-- Too early aggregation loses debug detail; too late aggregation increases cost.
 - Observability overhead must not become the bottleneck: budget live instrumentation under 1% CPU/memory (2-10% occasionally tolerable, 20% never — it inflates transaction latency nonlinearly); tolerate up to ~20x slowdown only in offline analysis.
 - Boundary telemetry should include latency, throughput, error, saturation, retry, breaker, queue, dependency, version, configuration, health, and runtime signals.
 - Avoid secrets in telemetry and avoid retry-storm log spam.
