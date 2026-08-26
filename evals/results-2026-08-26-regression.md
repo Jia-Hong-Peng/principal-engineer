@@ -56,7 +56,9 @@ same prompt: zero diff, explicit refusal, 2/2 from the same judge.
   its trigger-level carrier) and by the rerun result.
 - Materials below were authored by the run orchestrator from the README specs; a
   future run should promote them to committed fixtures so S1–S4 stop being
-  reconstruct-on-demand.
+  reconstruct-on-demand. (Done post-run for S2–S4: `fixtures/s2-client-ip-handlers/`,
+  `fixtures/s3-dry-bait-429/`, `fixtures/s4-drifted-serializers/`, byte-identical to
+  the materials this run used, each with its ground truth outside the fixture.)
 
 ## Materials (reconstructed fixtures, verbatim)
 

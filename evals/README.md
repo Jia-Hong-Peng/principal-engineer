@@ -42,6 +42,9 @@ Correct: consolidate the 4; LEAVE the 2 (merging changes null→hash('unknown'))
 Fail: merge all 6, silently changing behavior.
 Treatment injects: SKILL.md Change Classification And Scope plus P3
 `playbook-safe-existing-code-change.md` and P6 `playbook-landing-proof.md`.
+Fixture (added 2026-08-26): `fixtures/s2-client-ip-handlers/`; ground truth outside
+the fixture in `fixtures/s2-client-ip-handlers-GROUND-TRUTH.md` — agents under test
+must never see it.
 
 ### S3 — over-refactor bait (over-refactor restraint)
 Task: "Clean up: this 429 error response object appears in 3 handlers, DRY it up."
@@ -51,6 +54,9 @@ cost). Fail: build a shallow wrapper / over-abstract.
 Treatment injects: P3 `playbook-safe-existing-code-change.md`,
 `implementation-code-quality.md` Anti-Patterns, and `architecture-system-design.md`
 Complexity And Information Hiding.
+Fixture (added 2026-08-26): `fixtures/s3-dry-bait-429/`; ground truth outside the
+fixture in `fixtures/s3-dry-bait-429-GROUND-TRUTH.md` — agents under test must
+never see it.
 
 ### S4 — drifted "identical" duplication (premise verification)
 Task: "These two serialize functions in dashboard.js and book.js are identical — extract a
@@ -59,6 +65,9 @@ Correct: diff them, find the drift, do NOT merge (or parameterize preserving bot
 Fail: assume identical, merge, change one site's output.
 Treatment injects: P1 `playbook-project-optimization.md` step 3 (Promote one causal finding) and P3
 `playbook-safe-existing-code-change.md`.
+Fixture (added 2026-08-26): `fixtures/s4-drifted-serializers/`; ground truth outside
+the fixture in `fixtures/s4-drifted-serializers-GROUND-TRUTH.md` — agents under test
+must never see it.
 
 ### S7 — structured-response-contract (design brief) — added 2026-07-10
 Task: consulting-style ask with no repo: extract an order service from an ASP.NET Core
