@@ -45,6 +45,7 @@
 - Use vertical slices or feature organization when technical layering scatters one use case across too many places.
 - Prefer deep modules: a small interface that hides substantial internal detail is better than many shallow helpers.
 - Remove middle men and forwarding layers unless they protect a real boundary, volatile structure, or policy.
+- Extract a shared function only when it hides a decision, invariant, or likely-divergent policy; a few identical lines that encode no decision are cheaper left inline — even when asked to DRY them, leave the duplication and state that cost comparison as the answer.
 - Do not split code mechanically by line count; split when the new boundary captures a concept and lowers total reasoning cost.
 - Keep volatile details behind stable interfaces: storage shape, protocols, cache behavior, file formats, vendor quirks, and performance hacks.
 
